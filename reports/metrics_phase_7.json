@@ -1,0 +1,211 @@
+{
+  "phase": 7,
+  "hardware": {
+    "cpu_model": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "physical_cores": 10,
+    "logical_cores": 16,
+    "total_ram_gb": 15.78,
+    "os_platform": "Windows 11",
+    "python_version": "3.13.5",
+    "numpy_version": "2.4.6",
+    "scipy_version": "1.15.3"
+  },
+  "metrics": {
+    "dataset": "M5_CA_1",
+    "stockout_cost_usd": 4.5,
+    "holding_cost_usd": 1.0,
+    "critical_fractile": 0.818182,
+    "policy_comparison": [
+      {
+        "policy": "Un-reconciled Independent SKU (P80)",
+        "stockout_units_total": 34007.576647027396,
+        "overstock_units_total": 151118.23181868833,
+        "stockout_units_weekly_per_store": 5667.93,
+        "overstock_units_weekly_per_store": 25186.37,
+        "stockout_cost_usd_weekly_per_store": 25505.68,
+        "holding_cost_usd_weekly_per_store": 25186.37,
+        "total_cost_usd_total": 304152.3267303116,
+        "total_cost_usd_weekly_per_store": 50692.05,
+        "fill_rate_pct": 82.11,
+        "service_level_pct": 83.24,
+        "raw_negative_order_count": 55,
+        "coherence_gap_total": 2603.045814,
+        "delta_usd_weekly_per_store": 0.0,
+        "delta_pct_vs_baseline": 0.0
+      },
+      {
+        "policy": "Bottom-Up Non-Neg (P80)",
+        "stockout_units_total": 45821.4538968677,
+        "overstock_units_total": 134970.44725372078,
+        "stockout_units_weekly_per_store": 7636.91,
+        "overstock_units_weekly_per_store": 22495.07,
+        "stockout_cost_usd_weekly_per_store": 34366.09,
+        "holding_cost_usd_weekly_per_store": 22495.07,
+        "total_cost_usd_total": 341166.9897896254,
+        "total_cost_usd_weekly_per_store": 56861.16,
+        "fill_rate_pct": 75.9,
+        "service_level_pct": 77.86,
+        "raw_negative_order_count": 0,
+        "coherence_gap_total": 0.0,
+        "delta_usd_weekly_per_store": 6169.11,
+        "delta_pct_vs_baseline": 12.17
+      },
+      {
+        "policy": "Coherent MinT-Shrink + NN (P80)",
+        "stockout_units_total": 45680.14078075069,
+        "overstock_units_total": 134600.862457158,
+        "stockout_units_weekly_per_store": 7613.36,
+        "overstock_units_weekly_per_store": 22433.48,
+        "stockout_cost_usd_weekly_per_store": 34260.11,
+        "holding_cost_usd_weekly_per_store": 22433.48,
+        "total_cost_usd_total": 340161.4959705361,
+        "total_cost_usd_weekly_per_store": 56693.58,
+        "fill_rate_pct": 75.97,
+        "service_level_pct": 76.23,
+        "raw_negative_order_count": 0,
+        "coherence_gap_total": 2750.672198,
+        "delta_usd_weekly_per_store": 6001.53,
+        "delta_pct_vs_baseline": 11.84
+      },
+      {
+        "policy": "Coherent MinT-Shrink + NN (q*)",
+        "stockout_units_total": 41926.39273739612,
+        "overstock_units_total": 153569.11305347213,
+        "stockout_units_weekly_per_store": 6987.73,
+        "overstock_units_weekly_per_store": 25594.85,
+        "stockout_cost_usd_weekly_per_store": 31444.79,
+        "holding_cost_usd_weekly_per_store": 25594.85,
+        "total_cost_usd_total": 342237.88037175464,
+        "total_cost_usd_weekly_per_store": 57039.65,
+        "fill_rate_pct": 77.95,
+        "service_level_pct": 77.87,
+        "raw_negative_order_count": 0,
+        "coherence_gap_total": 0.0,
+        "delta_usd_weekly_per_store": 6347.6,
+        "delta_pct_vs_baseline": 12.52
+      }
+    ],
+    "sensitivity_sweep": [
+      {
+        "stockout_cost_usd": 2.0,
+        "holding_cost_usd": 1.0,
+        "cost_ratio": 2.0,
+        "critical_fractile": 0.6667,
+        "policy": "Un-reconciled Independent SKU (P80)",
+        "weekly_cost_usd_per_store": 36522.23
+      },
+      {
+        "stockout_cost_usd": 2.0,
+        "holding_cost_usd": 1.0,
+        "cost_ratio": 2.0,
+        "critical_fractile": 0.6667,
+        "policy": "Bottom-Up Non-Neg (P80)",
+        "weekly_cost_usd_per_store": 37768.89
+      },
+      {
+        "stockout_cost_usd": 2.0,
+        "holding_cost_usd": 1.0,
+        "cost_ratio": 2.0,
+        "critical_fractile": 0.6667,
+        "policy": "Coherent MinT-Shrink + NN (P80)",
+        "weekly_cost_usd_per_store": 37660.19
+      },
+      {
+        "stockout_cost_usd": 3.5,
+        "holding_cost_usd": 1.0,
+        "cost_ratio": 3.5,
+        "critical_fractile": 0.7778,
+        "policy": "Un-reconciled Independent SKU (P80)",
+        "weekly_cost_usd_per_store": 45024.13
+      },
+      {
+        "stockout_cost_usd": 3.5,
+        "holding_cost_usd": 1.0,
+        "cost_ratio": 3.5,
+        "critical_fractile": 0.7778,
+        "policy": "Bottom-Up Non-Neg (P80)",
+        "weekly_cost_usd_per_store": 49224.26
+      },
+      {
+        "stockout_cost_usd": 3.5,
+        "holding_cost_usd": 1.0,
+        "cost_ratio": 3.5,
+        "critical_fractile": 0.7778,
+        "policy": "Coherent MinT-Shrink + NN (P80)",
+        "weekly_cost_usd_per_store": 49080.23
+      },
+      {
+        "stockout_cost_usd": 4.5,
+        "holding_cost_usd": 1.0,
+        "cost_ratio": 4.5,
+        "critical_fractile": 0.8182,
+        "policy": "Un-reconciled Independent SKU (P80)",
+        "weekly_cost_usd_per_store": 50692.05
+      },
+      {
+        "stockout_cost_usd": 4.5,
+        "holding_cost_usd": 1.0,
+        "cost_ratio": 4.5,
+        "critical_fractile": 0.8182,
+        "policy": "Bottom-Up Non-Neg (P80)",
+        "weekly_cost_usd_per_store": 56861.16
+      },
+      {
+        "stockout_cost_usd": 4.5,
+        "holding_cost_usd": 1.0,
+        "cost_ratio": 4.5,
+        "critical_fractile": 0.8182,
+        "policy": "Coherent MinT-Shrink + NN (P80)",
+        "weekly_cost_usd_per_store": 56693.58
+      },
+      {
+        "stockout_cost_usd": 6.5,
+        "holding_cost_usd": 1.0,
+        "cost_ratio": 6.5,
+        "critical_fractile": 0.8667,
+        "policy": "Un-reconciled Independent SKU (P80)",
+        "weekly_cost_usd_per_store": 62027.91
+      },
+      {
+        "stockout_cost_usd": 6.5,
+        "holding_cost_usd": 1.0,
+        "cost_ratio": 6.5,
+        "critical_fractile": 0.8667,
+        "policy": "Bottom-Up Non-Neg (P80)",
+        "weekly_cost_usd_per_store": 72134.98
+      },
+      {
+        "stockout_cost_usd": 6.5,
+        "holding_cost_usd": 1.0,
+        "cost_ratio": 6.5,
+        "critical_fractile": 0.8667,
+        "policy": "Coherent MinT-Shrink + NN (P80)",
+        "weekly_cost_usd_per_store": 71920.3
+      },
+      {
+        "stockout_cost_usd": 9.0,
+        "holding_cost_usd": 1.0,
+        "cost_ratio": 9.0,
+        "critical_fractile": 0.9,
+        "policy": "Un-reconciled Independent SKU (P80)",
+        "weekly_cost_usd_per_store": 76197.74
+      },
+      {
+        "stockout_cost_usd": 9.0,
+        "holding_cost_usd": 1.0,
+        "cost_ratio": 9.0,
+        "critical_fractile": 0.9,
+        "policy": "Bottom-Up Non-Neg (P80)",
+        "weekly_cost_usd_per_store": 91227.26
+      },
+      {
+        "stockout_cost_usd": 9.0,
+        "holding_cost_usd": 1.0,
+        "cost_ratio": 9.0,
+        "critical_fractile": 0.9,
+        "policy": "Coherent MinT-Shrink + NN (P80)",
+        "weekly_cost_usd_per_store": 90953.69
+      }
+    ]
+  }
+}

@@ -1,0 +1,448 @@
+{
+  "phase": 6,
+  "hardware": {
+    "cpu_model": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "physical_cores": 10,
+    "logical_cores": 16,
+    "total_ram_gb": 15.78,
+    "os_platform": "Windows 11",
+    "python_version": "3.13.5",
+    "numpy_version": "2.4.6",
+    "scipy_version": "1.15.3"
+  },
+  "metrics": {
+    "dataset": "M5_CA_1",
+    "comparison_by_method": {
+      "SeasonalNaive": [
+        {
+          "level": "Total",
+          "n_series": 1,
+          "rmse": 540.565313,
+          "mase_mean": 0.887387,
+          "mase_median": 0.887387,
+          "zero_scale_series_count": 0,
+          "pinball_mean": null,
+          "crps_mean": null,
+          "coverage_80": null,
+          "quantile_crossing_rate": null
+        },
+        {
+          "level": "Store",
+          "n_series": 1,
+          "rmse": 540.565313,
+          "mase_mean": 0.887387,
+          "mase_median": 0.887387,
+          "zero_scale_series_count": 0,
+          "pinball_mean": null,
+          "crps_mean": null,
+          "coverage_80": null,
+          "quantile_crossing_rate": null
+        },
+        {
+          "level": "Category",
+          "n_series": 3,
+          "rmse": 248.324033,
+          "mase_mean": 0.976413,
+          "mase_median": 0.896482,
+          "zero_scale_series_count": 0,
+          "pinball_mean": null,
+          "crps_mean": null,
+          "coverage_80": null,
+          "quantile_crossing_rate": null
+        },
+        {
+          "level": "Department",
+          "n_series": 7,
+          "rmse": 130.500371,
+          "mase_mean": 0.984562,
+          "mase_median": 1.015363,
+          "zero_scale_series_count": 0,
+          "pinball_mean": null,
+          "crps_mean": null,
+          "coverage_80": null,
+          "quantile_crossing_rate": null
+        },
+        {
+          "level": "Bottom SKU",
+          "n_series": 3049,
+          "rmse": 2.753994,
+          "mase_mean": 1.12886,
+          "mase_median": 1.033019,
+          "zero_scale_series_count": 3,
+          "pinball_mean": null,
+          "crps_mean": null,
+          "coverage_80": null,
+          "quantile_crossing_rate": null
+        },
+        {
+          "level": "Bottom SKU (Intermittent >50% zeros)",
+          "n_series": 1948,
+          "rmse": 1.516914,
+          "mase_mean": 1.207245,
+          "mase_median": 1.092154,
+          "zero_scale_series_count": 3,
+          "pinball_mean": null,
+          "crps_mean": null,
+          "coverage_80": null,
+          "quantile_crossing_rate": null
+        },
+        {
+          "level": "Bottom SKU (Smooth <=50% zeros)",
+          "n_series": 1101,
+          "rmse": 4.114913,
+          "mase_mean": 0.990387,
+          "mase_median": 0.975494,
+          "zero_scale_series_count": 0,
+          "pinball_mean": null,
+          "crps_mean": null,
+          "coverage_80": null,
+          "quantile_crossing_rate": null
+        }
+      ],
+      "Base (Un-reconciled)": [
+        {
+          "level": "Total",
+          "n_series": 1,
+          "rmse": 418.413712,
+          "mase_mean": 0.721914,
+          "mase_median": 0.721914,
+          "zero_scale_series_count": 0,
+          "pinball_mean": 164.167524,
+          "crps_mean": 152.400757,
+          "coverage_80": 0.952381,
+          "quantile_crossing_rate": 0.055556
+        },
+        {
+          "level": "Store",
+          "n_series": 1,
+          "rmse": 418.413712,
+          "mase_mean": 0.721914,
+          "mase_median": 0.721914,
+          "zero_scale_series_count": 0,
+          "pinball_mean": 164.167524,
+          "crps_mean": 152.400757,
+          "coverage_80": 0.952381,
+          "quantile_crossing_rate": 0.055556
+        },
+        {
+          "level": "Category",
+          "n_series": 3,
+          "rmse": 196.358944,
+          "mase_mean": 0.764866,
+          "mase_median": 0.743058,
+          "zero_scale_series_count": 0,
+          "pinball_mean": 60.070608,
+          "crps_mean": 73.880483,
+          "coverage_80": 0.912698,
+          "quantile_crossing_rate": 0.060847
+        },
+        {
+          "level": "Department",
+          "n_series": 7,
+          "rmse": 107.547555,
+          "mase_mean": 0.831653,
+          "mase_median": 0.761753,
+          "zero_scale_series_count": 0,
+          "pinball_mean": 29.376394,
+          "crps_mean": 45.979745,
+          "coverage_80": 0.911565,
+          "quantile_crossing_rate": 0.046485
+        },
+        {
+          "level": "Bottom SKU",
+          "n_series": 3049,
+          "rmse": 2.113091,
+          "mase_mean": 0.986882,
+          "mase_median": 0.8798,
+          "zero_scale_series_count": 3,
+          "pinball_mean": 0.350886,
+          "crps_mean": 0.85183,
+          "coverage_80": 0.886614,
+          "quantile_crossing_rate": 0.004061
+        },
+        {
+          "level": "Bottom SKU (Intermittent >50% zeros)",
+          "n_series": 1948,
+          "rmse": 1.119883,
+          "mase_mean": 1.098447,
+          "mase_median": 0.979522,
+          "zero_scale_series_count": 3,
+          "pinball_mean": 0.207344,
+          "crps_mean": 0.522268,
+          "coverage_80": 0.897954,
+          "quantile_crossing_rate": 0.005663
+        },
+        {
+          "level": "Bottom SKU (Smooth <=50% zeros)",
+          "n_series": 1101,
+          "rmse": 3.185343,
+          "mase_mean": 0.789794,
+          "mase_median": 0.761823,
+          "zero_scale_series_count": 0,
+          "pinball_mean": 0.604855,
+          "crps_mean": 1.434925,
+          "coverage_80": 0.86655,
+          "quantile_crossing_rate": 0.001225
+        }
+      ],
+      "Bottom-Up": [
+        {
+          "level": "Total",
+          "n_series": 1,
+          "rmse": 377.754429,
+          "mase_mean": 0.659027,
+          "mase_median": 0.659027,
+          "zero_scale_series_count": 0,
+          "pinball_mean": 114.883133,
+          "crps_mean": 157.706727,
+          "coverage_80": 0.595238,
+          "quantile_crossing_rate": 0.0
+        },
+        {
+          "level": "Store",
+          "n_series": 1,
+          "rmse": 377.754429,
+          "mase_mean": 0.659027,
+          "mase_median": 0.659027,
+          "zero_scale_series_count": 0,
+          "pinball_mean": 114.883133,
+          "crps_mean": 157.706727,
+          "coverage_80": 0.595238,
+          "quantile_crossing_rate": 0.0
+        },
+        {
+          "level": "Category",
+          "n_series": 3,
+          "rmse": 182.5177,
+          "mase_mean": 0.728253,
+          "mase_median": 0.732234,
+          "zero_scale_series_count": 0,
+          "pinball_mean": 44.269244,
+          "crps_mean": 66.413975,
+          "coverage_80": 0.611111,
+          "quantile_crossing_rate": 0.0
+        },
+        {
+          "level": "Department",
+          "n_series": 7,
+          "rmse": 101.075688,
+          "mase_mean": 0.78921,
+          "mase_median": 0.769593,
+          "zero_scale_series_count": 0,
+          "pinball_mean": 23.013426,
+          "crps_mean": 35.012714,
+          "coverage_80": 0.622449,
+          "quantile_crossing_rate": 0.0
+        },
+        {
+          "level": "Bottom SKU",
+          "n_series": 3049,
+          "rmse": 2.113091,
+          "mase_mean": 0.986882,
+          "mase_median": 0.8798,
+          "zero_scale_series_count": 3,
+          "pinball_mean": 0.395628,
+          "crps_mean": 0.820974,
+          "coverage_80": 0.702611,
+          "quantile_crossing_rate": 0.0
+        },
+        {
+          "level": "Bottom SKU (Intermittent >50% zeros)",
+          "n_series": 1948,
+          "rmse": 1.119883,
+          "mase_mean": 1.098447,
+          "mase_median": 0.979522,
+          "zero_scale_series_count": 3,
+          "pinball_mean": 0.240473,
+          "crps_mean": 0.497138,
+          "coverage_80": 0.696722,
+          "quantile_crossing_rate": 0.0
+        },
+        {
+          "level": "Bottom SKU (Smooth <=50% zeros)",
+          "n_series": 1101,
+          "rmse": 3.185343,
+          "mase_mean": 0.789794,
+          "mase_median": 0.761823,
+          "zero_scale_series_count": 0,
+          "pinball_mean": 0.670145,
+          "crps_mean": 1.393938,
+          "coverage_80": 0.713031,
+          "quantile_crossing_rate": 0.0
+        }
+      ],
+      "MinT-Shrink (Unconstrained)": [
+        {
+          "level": "Total",
+          "n_series": 1,
+          "rmse": 379.125445,
+          "mase_mean": 0.658906,
+          "mase_median": 0.658906,
+          "zero_scale_series_count": 0,
+          "pinball_mean": 94.423958,
+          "crps_mean": null,
+          "coverage_80": 0.738095,
+          "quantile_crossing_rate": 0.0
+        },
+        {
+          "level": "Store",
+          "n_series": 1,
+          "rmse": 379.125445,
+          "mase_mean": 0.658906,
+          "mase_median": 0.658906,
+          "zero_scale_series_count": 0,
+          "pinball_mean": 94.423958,
+          "crps_mean": null,
+          "coverage_80": 0.738095,
+          "quantile_crossing_rate": 0.0
+        },
+        {
+          "level": "Category",
+          "n_series": 3,
+          "rmse": 182.162964,
+          "mase_mean": 0.723422,
+          "mase_median": 0.7127,
+          "zero_scale_series_count": 0,
+          "pinball_mean": 38.627474,
+          "crps_mean": null,
+          "coverage_80": 0.730159,
+          "quantile_crossing_rate": 0.0
+        },
+        {
+          "level": "Department",
+          "n_series": 7,
+          "rmse": 101.130571,
+          "mase_mean": 0.78401,
+          "mase_median": 0.772961,
+          "zero_scale_series_count": 0,
+          "pinball_mean": 21.578947,
+          "crps_mean": null,
+          "coverage_80": 0.717687,
+          "quantile_crossing_rate": 0.0
+        },
+        {
+          "level": "Bottom SKU",
+          "n_series": 3049,
+          "rmse": 2.091576,
+          "mase_mean": 0.981049,
+          "mase_median": 0.878923,
+          "zero_scale_series_count": 3,
+          "pinball_mean": 0.404245,
+          "crps_mean": null,
+          "coverage_80": 0.672945,
+          "quantile_crossing_rate": 0.0
+        },
+        {
+          "level": "Bottom SKU (Intermittent >50% zeros)",
+          "n_series": 1948,
+          "rmse": 1.116891,
+          "mase_mean": 1.09156,
+          "mase_median": 0.9769,
+          "zero_scale_series_count": 3,
+          "pinball_mean": 0.24905,
+          "crps_mean": null,
+          "coverage_80": 0.654811,
+          "quantile_crossing_rate": 0.0
+        },
+        {
+          "level": "Bottom SKU (Smooth <=50% zeros)",
+          "n_series": 1101,
+          "rmse": 3.147655,
+          "mase_mean": 0.785824,
+          "mase_median": 0.760564,
+          "zero_scale_series_count": 0,
+          "pinball_mean": 0.678832,
+          "crps_mean": null,
+          "coverage_80": 0.70503,
+          "quantile_crossing_rate": 0.0
+        }
+      ],
+      "MinT-Shrink + Non-Negative": [
+        {
+          "level": "Total",
+          "n_series": 1,
+          "rmse": 378.88242,
+          "mase_mean": 0.658507,
+          "mase_median": 0.658507,
+          "zero_scale_series_count": 0,
+          "pinball_mean": 121.119438,
+          "crps_mean": 124.519094,
+          "coverage_80": 0.5,
+          "quantile_crossing_rate": 0.0
+        },
+        {
+          "level": "Store",
+          "n_series": 1,
+          "rmse": 378.88242,
+          "mase_mean": 0.658507,
+          "mase_median": 0.658507,
+          "zero_scale_series_count": 0,
+          "pinball_mean": 121.119438,
+          "crps_mean": 124.519094,
+          "coverage_80": 0.5,
+          "quantile_crossing_rate": 0.0
+        },
+        {
+          "level": "Category",
+          "n_series": 3,
+          "rmse": 182.051007,
+          "mase_mean": 0.723678,
+          "mase_median": 0.711902,
+          "zero_scale_series_count": 0,
+          "pinball_mean": 46.21393,
+          "crps_mean": 56.701776,
+          "coverage_80": 0.547619,
+          "quantile_crossing_rate": 0.0
+        },
+        {
+          "level": "Department",
+          "n_series": 7,
+          "rmse": 101.026078,
+          "mase_mean": 0.783976,
+          "mase_median": 0.773971,
+          "zero_scale_series_count": 0,
+          "pinball_mean": 23.634119,
+          "crps_mean": 30.649043,
+          "coverage_80": 0.544218,
+          "quantile_crossing_rate": 0.0
+        },
+        {
+          "level": "Bottom SKU",
+          "n_series": 3049,
+          "rmse": 2.093017,
+          "mase_mean": 0.981396,
+          "mase_median": 0.879051,
+          "zero_scale_series_count": 3,
+          "pinball_mean": 0.403867,
+          "crps_mean": 0.832114,
+          "coverage_80": 0.457839,
+          "quantile_crossing_rate": 0.0
+        },
+        {
+          "level": "Bottom SKU (Intermittent >50% zeros)",
+          "n_series": 1948,
+          "rmse": 1.11696,
+          "mase_mean": 1.091977,
+          "mase_median": 0.976503,
+          "zero_scale_series_count": 3,
+          "pinball_mean": 0.24679,
+          "crps_mean": 0.514394,
+          "coverage_80": 0.406498,
+          "quantile_crossing_rate": 0.0
+        },
+        {
+          "level": "Bottom SKU (Smooth <=50% zeros)",
+          "n_series": 1101,
+          "rmse": 3.150263,
+          "mase_mean": 0.786045,
+          "mase_median": 0.760906,
+          "zero_scale_series_count": 0,
+          "pinball_mean": 0.681781,
+          "crps_mean": 1.394254,
+          "coverage_80": 0.548679,
+          "quantile_crossing_rate": 0.0
+        }
+      ]
+    }
+  }
+}

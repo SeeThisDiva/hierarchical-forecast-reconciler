@@ -1,0 +1,121 @@
+{
+  "phase": 4,
+  "hardware": {
+    "cpu_model": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "physical_cores": 10,
+    "logical_cores": 16,
+    "total_ram_gb": 15.78,
+    "os_platform": "Windows 11",
+    "python_version": "3.13.5",
+    "numpy_version": "2.4.6",
+    "scipy_version": "1.15.3"
+  },
+  "metrics": {
+    "solver_benchmarks": [
+      {
+        "dataset": "Wiki2",
+        "m": 199,
+        "n_bottom": 150,
+        "n_agg": 49,
+        "T_cal": 42,
+        "shrinkage_lambda": 0.539109,
+        "zero_var_series_count": 0,
+        "cond_raw_covariance": "inf",
+        "raw_singular_when_m_gt_T": true,
+        "cond_shrink_covariance": 7190078528.578556,
+        "naive_inv_p50_ms": 59.8833,
+        "primal_cholesky_p50_ms": 2.939,
+        "dual_ju_p50_ms": 0.0654,
+        "dual_ju_p99_ms": 0.1689,
+        "whitened_nnls_ms": 1.144,
+        "fista_ms": 1.144,
+        "fista_min_val": 0.0,
+        "fista_coherence_err": 0.0,
+        "peak_ram_mb": 321.85
+      },
+      {
+        "dataset": "M5_CA_1",
+        "m": 3060,
+        "n_bottom": 3049,
+        "n_agg": 11,
+        "T_cal": 42,
+        "shrinkage_lambda": 0.762483,
+        "zero_var_series_count": 176,
+        "cond_raw_covariance": "inf",
+        "raw_singular_when_m_gt_T": true,
+        "cond_shrink_covariance": 277319765241.6762,
+        "naive_inv_p50_ms": null,
+        "primal_cholesky_p50_ms": 1505.6458,
+        "dual_ju_p50_ms": 0.2615,
+        "dual_ju_p99_ms": 0.4354,
+        "whitened_nnls_ms": null,
+        "fista_ms": 172.908,
+        "fista_min_val": 0.0,
+        "fista_coherence_err": 0.0,
+        "peak_ram_mb": 1094.54
+      },
+      {
+        "dataset": "M5_CA_1+CA_2",
+        "m": 6131,
+        "n_bottom": 6098,
+        "n_agg": 33,
+        "T_cal": 42,
+        "shrinkage_lambda": 0.762718,
+        "zero_var_series_count": 293,
+        "cond_raw_covariance": "inf",
+        "raw_singular_when_m_gt_T": true,
+        "cond_shrink_covariance": 807795690476.1906,
+        "naive_inv_p50_ms": null,
+        "primal_cholesky_p50_ms": null,
+        "dual_ju_p50_ms": 1.2177,
+        "dual_ju_p99_ms": 1.393,
+        "whitened_nnls_ms": null,
+        "fista_ms": 820.924,
+        "fista_min_val": 0.0,
+        "fista_coherence_err": 0.0,
+        "peak_ram_mb": 3461.92
+      }
+    ],
+    "coherence_audit_rows": [
+      {
+        "method": "Un-reconciled Base (LightGBM)",
+        "max_coherence_error": 336.095079,
+        "negative_count": 0,
+        "latency_p50_ms": null,
+        "latency_p99_ms": null
+      },
+      {
+        "method": "Bottom-Up",
+        "max_coherence_error": 0.0,
+        "negative_count": 0,
+        "latency_p50_ms": 0.182,
+        "latency_p99_ms": 0.255
+      },
+      {
+        "method": "MinT-Shrink (Unconstrained)",
+        "max_coherence_error": 0.0,
+        "negative_count": 302,
+        "latency_p50_ms": 0.358,
+        "latency_p99_ms": 0.546
+      },
+      {
+        "method": "MinT-Shrink + FISTA Non-Neg",
+        "max_coherence_error": 0.0,
+        "negative_count": 0,
+        "latency_p50_ms": 248.558,
+        "latency_p99_ms": 287.072
+      },
+      {
+        "method": "Nixtla MinTrace (mint_shrink)",
+        "max_coherence_error": 0.0,
+        "negative_count": 0,
+        "latency_p50_ms": 2753.534,
+        "latency_p99_ms": 2753.534,
+        "diff_vs_custom_mint_shrink": 65.63657807138043
+      }
+    ],
+    "m5_ca1_autoets_note": "AutoETS fit on 41/3060 series; seasonal_naive on remainder.",
+    "m5_ca1_lgb_raw_neg_count": 0,
+    "m5_ca1_lgb_raw_coh_err": 336.0950791496898
+  }
+}

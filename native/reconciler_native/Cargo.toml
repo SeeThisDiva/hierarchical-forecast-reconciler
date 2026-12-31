@@ -1,0 +1,12 @@
+[package]
+name = "reconciler-native"
+version = "0.1.0"
+edition = "2021"
+description = "Optional native Rust kernel for high-throughput hierarchical reconciliation, FISTA non-negativity, and empirical CRPS."
+
+[lib]
+name = "reconciler_native"
+crate-type = ["cdylib"]
+
+[dependencies]
+rayon = "1.10"

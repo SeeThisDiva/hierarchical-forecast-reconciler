@@ -1,0 +1,52 @@
+{
+  "phase": 3,
+  "hardware": {
+    "cpu_model": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "physical_cores": 10,
+    "logical_cores": 16,
+    "total_ram_gb": 15.78,
+    "os_platform": "Windows 11",
+    "python_version": "3.13.5",
+    "numpy_version": "2.4.6",
+    "scipy_version": "1.15.3"
+  },
+  "metrics": {
+    "dataset": "Wiki2",
+    "nixtla_atol": 1e-05,
+    "nixtla_parity": {
+      "BottomUp": {
+        "max_abs_diff": 0.0,
+        "passed": true
+      },
+      "MinTrace(ols)": {
+        "max_abs_diff": 1.1613110473263077e-10,
+        "passed": true
+      },
+      "MinTrace(wls_struct)": {
+        "max_abs_diff": 2.9103830456733704e-11,
+        "passed": true
+      },
+      "MinTrace(wls_var)": {
+        "max_abs_diff": 3.637978807091713e-11,
+        "passed": true
+      },
+      "MinTrace(mint_shrink)": {
+        "max_abs_diff": 1.4551915228366852e-11,
+        "passed": true
+      },
+      "TopDown(average_proportions)": {
+        "max_abs_diff": 8.731149137020111e-11,
+        "passed": true
+      }
+    },
+    "all_nixtla_checks_passed": true,
+    "primal_vs_dual_max_diff": 3.7834979593753815e-10,
+    "primal_vs_naive_inv_max_diff": 2.970227797050029e-08,
+    "wiki2_cond_raw": "inf",
+    "wiki2_cond_shrink": 7190078528.578556,
+    "wiki2_shrinkage_lambda": 0.5391086262640638,
+    "wiki2_zero_var_series": 0,
+    "wiki2_autoets_lgb_raw_coherence_err": 13446.25578015842,
+    "wiki2_lgb_raw_coherence_err": 657730.9598499873
+  }
+}

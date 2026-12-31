@@ -1,0 +1,51 @@
+{
+  "phase": 2,
+  "hardware": {
+    "cpu_model": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "physical_cores": 10,
+    "logical_cores": 16,
+    "total_ram_gb": 15.78,
+    "os_platform": "Windows 11",
+    "python_version": "3.13.5",
+    "numpy_version": "2.4.6",
+    "scipy_version": "1.15.3"
+  },
+  "metrics": {
+    "dataset": "Wiki2",
+    "models": [
+      {
+        "name": "SeasonalNaive",
+        "raw_coherence_error_max": 0.0,
+        "raw_coherence_error_mean": 0.0,
+        "negative_forecast_count": 0,
+        "negative_forecast_pct": 0.0,
+        "quantile_crossing_count": 0,
+        "runtime_ms": 2.005,
+        "peak_ram_mb": 195.06,
+        "notes": ""
+      },
+      {
+        "name": "AutoETS",
+        "raw_coherence_error_max": 13446.25578015842,
+        "raw_coherence_error_mean": 13446.25578015842,
+        "negative_forecast_count": 14,
+        "negative_forecast_pct": 1.005,
+        "quantile_crossing_count": 0,
+        "runtime_ms": 11799.777,
+        "peak_ram_mb": 278.12,
+        "notes": "AutoETS fit on all 199/199 series."
+      },
+      {
+        "name": "GlobalLightGBM",
+        "raw_coherence_error_max": 657730.9598499873,
+        "raw_coherence_error_mean": 402793.403127811,
+        "negative_forecast_count": 64,
+        "negative_forecast_pct": 0.7657,
+        "quantile_crossing_count": 474,
+        "runtime_ms": 10392.271,
+        "peak_ram_mb": 312.57,
+        "notes": "Scale-normalized direct multi-step LightGBM (seed=42, n_train_cutoffs=24, n_estimators=100)."
+      }
+    ]
+  }
+}

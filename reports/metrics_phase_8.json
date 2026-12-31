@@ -1,0 +1,43 @@
+{
+  "phase": 8,
+  "hardware": {
+    "cpu_model": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "physical_cores": 10,
+    "logical_cores": 16,
+    "total_ram_gb": 15.78,
+    "os_platform": "Windows 11",
+    "python_version": "3.13.5",
+    "numpy_version": "2.4.6",
+    "scipy_version": "1.15.3"
+  },
+  "metrics": {
+    "figures_generated": [
+      "figures\\coherence_and_negatives.png",
+      "figures\\conditioning_and_latency.png",
+      "figures\\level_accuracy.png",
+      "figures\\inventory_cost_usd.png"
+    ],
+    "summary_path": "reports\\summary_benchmark.json",
+    "rust_benchmarks": {
+      "rust_backend_active": true,
+      "crps": {
+        "shape": [
+          200,
+          3060,
+          7
+        ],
+        "numpy_ms": 90.26,
+        "rust_ms": 23.67,
+        "speedup_x": 3.81,
+        "abs_diff": 0.0
+      },
+      "newsvendor": {
+        "n_cells": 128058,
+        "numpy_ms": 3.094,
+        "rust_ms": 1.135,
+        "speedup_x": 2.73,
+        "abs_diff_usd": 0.0
+      }
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "phase": 5,
+  "hardware": {
+    "cpu_model": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "physical_cores": 10,
+    "logical_cores": 16,
+    "total_ram_gb": 15.78,
+    "os_platform": "Windows 11",
+    "python_version": "3.13.5",
+    "numpy_version": "2.4.6",
+    "scipy_version": "1.15.3"
+  },
+  "metrics": {
+    "dataset": "M5_CA_1",
+    "bootstrap_samples": 500,
+    "bootstrap_samples_nonneg_qp": 200,
+    "results": [
+      {
+        "method": "unreconciled",
+        "sampler": "empirical",
+        "sample_coherence_max_error": 537.890334424128,
+        "negative_sample_count": 16984933,
+        "negative_sample_pct": 26.4316,
+        "quantile_crossing_count": 0,
+        "quantile_crossing_rate": 0.0,
+        "mean_crps": 1.105199,
+        "runtime_ms": 4465.022,
+        "peak_ram_mb": 1165.83
+      },
+      {
+        "method": "bottom_up_nonneg",
+        "sampler": "empirical",
+        "sample_coherence_max_error": 0.0,
+        "negative_sample_count": 0,
+        "negative_sample_pct": 0.0,
+        "quantile_crossing_count": 0,
+        "quantile_crossing_rate": 0.0,
+        "mean_crps": 1.105803,
+        "runtime_ms": 4927.998,
+        "peak_ram_mb": 1384.86
+      },
+      {
+        "method": "mint_shrink",
+        "sampler": "empirical",
+        "sample_coherence_max_error": 0.0,
+        "negative_sample_count": 16189431,
+        "negative_sample_pct": 25.1936,
+        "quantile_crossing_count": 0,
+        "quantile_crossing_rate": 0.0,
+        "mean_crps": 1.092827,
+        "runtime_ms": 6101.085,
+        "peak_ram_mb": 1492.81
+      },
+      {
+        "method": "mint_shrink",
+        "sampler": "gaussian",
+        "sample_coherence_max_error": 0.0,
+        "negative_sample_count": 14034797,
+        "negative_sample_pct": 21.8406,
+        "quantile_crossing_count": 0,
+        "quantile_crossing_rate": 0.0,
+        "mean_crps": 1.055042,
+        "runtime_ms": 9771.122,
+        "peak_ram_mb": 1472.05
+      },
+      {
+        "method": "mint_shrink_nonneg",
+        "sampler": "empirical",
+        "sample_coherence_max_error": 0.0,
+        "negative_sample_count": 0,
+        "negative_sample_pct": 0.0,
+        "quantile_crossing_count": 0,
+        "quantile_crossing_rate": 0.0,
+        "mean_crps": 1.136646,
+        "runtime_ms": 91833.289,
+        "peak_ram_mb": 1600.21
+      }
+    ]
+  }
+}

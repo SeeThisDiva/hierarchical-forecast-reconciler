@@ -1,0 +1,935 @@
+{
+  "scale_label": "M5 M5_CA_1 (3,060 series, 3,049 bottom SKUs)",
+  "phase1_wiki2": {
+    "dataset": "Wiki2",
+    "m": 199,
+    "n_bottom": 150,
+    "n_agg": 49,
+    "n_periods": 366,
+    "level_sizes": {
+      "Views": 1,
+      "Views/Country": 6,
+      "Views/Country/Access": 18,
+      "Views/Country/Access/Agent": 24,
+      "Views/Country/Access/Agent/Topic": 150
+    },
+    "historical_coherence_error_max": 0.0,
+    "n_calibration_windows": 6,
+    "n_evaluation_windows": 6,
+    "elapsed_ms": 712.435,
+    "peak_ram_mb": 197.1
+  },
+  "phase2_wiki2_models": {
+    "dataset": "Wiki2",
+    "models": [
+      {
+        "name": "SeasonalNaive",
+        "raw_coherence_error_max": 0.0,
+        "raw_coherence_error_mean": 0.0,
+        "negative_forecast_count": 0,
+        "negative_forecast_pct": 0.0,
+        "quantile_crossing_count": 0,
+        "runtime_ms": 2.005,
+        "peak_ram_mb": 195.06,
+        "notes": ""
+      },
+      {
+        "name": "AutoETS",
+        "raw_coherence_error_max": 13446.25578015842,
+        "raw_coherence_error_mean": 13446.25578015842,
+        "negative_forecast_count": 14,
+        "negative_forecast_pct": 1.005,
+        "quantile_crossing_count": 0,
+        "runtime_ms": 11799.777,
+        "peak_ram_mb": 278.12,
+        "notes": "AutoETS fit on all 199/199 series."
+      },
+      {
+        "name": "GlobalLightGBM",
+        "raw_coherence_error_max": 657730.9598499873,
+        "raw_coherence_error_mean": 402793.403127811,
+        "negative_forecast_count": 64,
+        "negative_forecast_pct": 0.7657,
+        "quantile_crossing_count": 474,
+        "runtime_ms": 10392.271,
+        "peak_ram_mb": 312.57,
+        "notes": "Scale-normalized direct multi-step LightGBM (seed=42, n_train_cutoffs=24, n_estimators=100)."
+      }
+    ]
+  },
+  "phase3_nixtla_parity": {
+    "dataset": "Wiki2",
+    "nixtla_atol": 1e-05,
+    "nixtla_parity": {
+      "BottomUp": {
+        "max_abs_diff": 0.0,
+        "passed": true
+      },
+      "MinTrace(ols)": {
+        "max_abs_diff": 1.1613110473263077e-10,
+        "passed": true
+      },
+      "MinTrace(wls_struct)": {
+        "max_abs_diff": 2.9103830456733704e-11,
+        "passed": true
+      },
+      "MinTrace(wls_var)": {
+        "max_abs_diff": 3.637978807091713e-11,
+        "passed": true
+      },
+      "MinTrace(mint_shrink)": {
+        "max_abs_diff": 1.4551915228366852e-11,
+        "passed": true
+      },
+      "TopDown(average_proportions)": {
+        "max_abs_diff": 8.731149137020111e-11,
+        "passed": true
+      }
+    },
+    "all_nixtla_checks_passed": true,
+    "primal_vs_dual_max_diff": 3.7834979593753815e-10,
+    "primal_vs_naive_inv_max_diff": 2.970227797050029e-08,
+    "wiki2_cond_raw": "inf",
+    "wiki2_cond_shrink": 7190078528.578556,
+    "wiki2_shrinkage_lambda": 0.5391086262640638,
+    "wiki2_zero_var_series": 0,
+    "wiki2_autoets_lgb_raw_coherence_err": 13446.25578015842,
+    "wiki2_lgb_raw_coherence_err": 657730.9598499873
+  },
+  "phase4_scale": {
+    "solver_benchmarks": [
+      {
+        "dataset": "Wiki2",
+        "m": 199,
+        "n_bottom": 150,
+        "n_agg": 49,
+        "T_cal": 42,
+        "shrinkage_lambda": 0.539109,
+        "zero_var_series_count": 0,
+        "cond_raw_covariance": "inf",
+        "raw_singular_when_m_gt_T": true,
+        "cond_shrink_covariance": 7190078528.578556,
+        "naive_inv_p50_ms": 59.8833,
+        "primal_cholesky_p50_ms": 2.939,
+        "dual_ju_p50_ms": 0.0654,
+        "dual_ju_p99_ms": 0.1689,
+        "whitened_nnls_ms": 1.144,
+        "fista_ms": 1.144,
+        "fista_min_val": 0.0,
+        "fista_coherence_err": 0.0,
+        "peak_ram_mb": 321.85
+      },
+      {
+        "dataset": "M5_CA_1",
+        "m": 3060,
+        "n_bottom": 3049,
+        "n_agg": 11,
+        "T_cal": 42,
+        "shrinkage_lambda": 0.762483,
+        "zero_var_series_count": 176,
+        "cond_raw_covariance": "inf",
+        "raw_singular_when_m_gt_T": true,
+        "cond_shrink_covariance": 277319765241.6762,
+        "naive_inv_p50_ms": null,
+        "primal_cholesky_p50_ms": 1505.6458,
+        "dual_ju_p50_ms": 0.2615,
+        "dual_ju_p99_ms": 0.4354,
+        "whitened_nnls_ms": null,
+        "fista_ms": 172.908,
+        "fista_min_val": 0.0,
+        "fista_coherence_err": 0.0,
+        "peak_ram_mb": 1094.54
+      },
+      {
+        "dataset": "M5_CA_1+CA_2",
+        "m": 6131,
+        "n_bottom": 6098,
+        "n_agg": 33,
+        "T_cal": 42,
+        "shrinkage_lambda": 0.762718,
+        "zero_var_series_count": 293,
+        "cond_raw_covariance": "inf",
+        "raw_singular_when_m_gt_T": true,
+        "cond_shrink_covariance": 807795690476.1906,
+        "naive_inv_p50_ms": null,
+        "primal_cholesky_p50_ms": null,
+        "dual_ju_p50_ms": 1.2177,
+        "dual_ju_p99_ms": 1.393,
+        "whitened_nnls_ms": null,
+        "fista_ms": 820.924,
+        "fista_min_val": 0.0,
+        "fista_coherence_err": 0.0,
+        "peak_ram_mb": 3461.92
+      }
+    ],
+    "coherence_audit_rows": [
+      {
+        "method": "Un-reconciled Base (LightGBM)",
+        "max_coherence_error": 336.095079,
+        "negative_count": 0,
+        "latency_p50_ms": null,
+        "latency_p99_ms": null
+      },
+      {
+        "method": "Bottom-Up",
+        "max_coherence_error": 0.0,
+        "negative_count": 0,
+        "latency_p50_ms": 0.182,
+        "latency_p99_ms": 0.255
+      },
+      {
+        "method": "MinT-Shrink (Unconstrained)",
+        "max_coherence_error": 0.0,
+        "negative_count": 302,
+        "latency_p50_ms": 0.358,
+        "latency_p99_ms": 0.546
+      },
+      {
+        "method": "MinT-Shrink + FISTA Non-Neg",
+        "max_coherence_error": 0.0,
+        "negative_count": 0,
+        "latency_p50_ms": 248.558,
+        "latency_p99_ms": 287.072
+      },
+      {
+        "method": "Nixtla MinTrace (mint_shrink)",
+        "max_coherence_error": 0.0,
+        "negative_count": 0,
+        "latency_p50_ms": 2753.534,
+        "latency_p99_ms": 2753.534,
+        "diff_vs_custom_mint_shrink": 65.63657807138043
+      }
+    ],
+    "m5_ca1_autoets_note": "AutoETS fit on 41/3060 series; seasonal_naive on remainder.",
+    "m5_ca1_lgb_raw_neg_count": 0,
+    "m5_ca1_lgb_raw_coh_err": 336.0950791496898
+  },
+  "phase5_probabilistic": {
+    "dataset": "M5_CA_1",
+    "bootstrap_samples": 500,
+    "bootstrap_samples_nonneg_qp": 200,
+    "results": [
+      {
+        "method": "unreconciled",
+        "sampler": "empirical",
+        "sample_coherence_max_error": 537.890334424128,
+        "negative_sample_count": 16984933,
+        "negative_sample_pct": 26.4316,
+        "quantile_crossing_count": 0,
+        "quantile_crossing_rate": 0.0,
+        "mean_crps": 1.105199,
+        "runtime_ms": 4465.022,
+        "peak_ram_mb": 1165.83
+      },
+      {
+        "method": "bottom_up_nonneg",
+        "sampler": "empirical",
+        "sample_coherence_max_error": 0.0,
+        "negative_sample_count": 0,
+        "negative_sample_pct": 0.0,
+        "quantile_crossing_count": 0,
+        "quantile_crossing_rate": 0.0,
+        "mean_crps": 1.105803,
+        "runtime_ms": 4927.998,
+        "peak_ram_mb": 1384.86
+      },
+      {
+        "method": "mint_shrink",
+        "sampler": "empirical",
+        "sample_coherence_max_error": 0.0,
+        "negative_sample_count": 16189431,
+        "negative_sample_pct": 25.1936,
+        "quantile_crossing_count": 0,
+        "quantile_crossing_rate": 0.0,
+        "mean_crps": 1.092827,
+        "runtime_ms": 6101.085,
+        "peak_ram_mb": 1492.81
+      },
+      {
+        "method": "mint_shrink",
+        "sampler": "gaussian",
+        "sample_coherence_max_error": 0.0,
+        "negative_sample_count": 14034797,
+        "negative_sample_pct": 21.8406,
+        "quantile_crossing_count": 0,
+        "quantile_crossing_rate": 0.0,
+        "mean_crps": 1.055042,
+        "runtime_ms": 9771.122,
+        "peak_ram_mb": 1472.05
+      },
+      {
+        "method": "mint_shrink_nonneg",
+        "sampler": "empirical",
+        "sample_coherence_max_error": 0.0,
+        "negative_sample_count": 0,
+        "negative_sample_pct": 0.0,
+        "quantile_crossing_count": 0,
+        "quantile_crossing_rate": 0.0,
+        "mean_crps": 1.136646,
+        "runtime_ms": 91833.289,
+        "peak_ram_mb": 1600.21
+      }
+    ]
+  },
+  "phase6_metrics": {
+    "dataset": "M5_CA_1",
+    "comparison_by_method": {
+      "SeasonalNaive": [
+        {
+          "level": "Total",
+          "n_series": 1,
+          "rmse": 540.565313,
+          "mase_mean": 0.887387,
+          "mase_median": 0.887387,
+          "zero_scale_series_count": 0,
+          "pinball_mean": null,
+          "crps_mean": null,
+          "coverage_80": null,
+          "quantile_crossing_rate": null
+        },
+        {
+          "level": "Store",
+          "n_series": 1,
+          "rmse": 540.565313,
+          "mase_mean": 0.887387,
+          "mase_median": 0.887387,
+          "zero_scale_series_count": 0,
+          "pinball_mean": null,
+          "crps_mean": null,
+          "coverage_80": null,
+          "quantile_crossing_rate": null
+        },
+        {
+          "level": "Category",
+          "n_series": 3,
+          "rmse": 248.324033,
+          "mase_mean": 0.976413,
+          "mase_median": 0.896482,
+          "zero_scale_series_count": 0,
+          "pinball_mean": null,
+          "crps_mean": null,
+          "coverage_80": null,
+          "quantile_crossing_rate": null
+        },
+        {
+          "level": "Department",
+          "n_series": 7,
+          "rmse": 130.500371,
+          "mase_mean": 0.984562,
+          "mase_median": 1.015363,
+          "zero_scale_series_count": 0,
+          "pinball_mean": null,
+          "crps_mean": null,
+          "coverage_80": null,
+          "quantile_crossing_rate": null
+        },
+        {
+          "level": "Bottom SKU",
+          "n_series": 3049,
+          "rmse": 2.753994,
+          "mase_mean": 1.12886,
+          "mase_median": 1.033019,
+          "zero_scale_series_count": 3,
+          "pinball_mean": null,
+          "crps_mean": null,
+          "coverage_80": null,
+          "quantile_crossing_rate": null
+        },
+        {
+          "level": "Bottom SKU (Intermittent >50% zeros)",
+          "n_series": 1948,
+          "rmse": 1.516914,
+          "mase_mean": 1.207245,
+          "mase_median": 1.092154,
+          "zero_scale_series_count": 3,
+          "pinball_mean": null,
+          "crps_mean": null,
+          "coverage_80": null,
+          "quantile_crossing_rate": null
+        },
+        {
+          "level": "Bottom SKU (Smooth <=50% zeros)",
+          "n_series": 1101,
+          "rmse": 4.114913,
+          "mase_mean": 0.990387,
+          "mase_median": 0.975494,
+          "zero_scale_series_count": 0,
+          "pinball_mean": null,
+          "crps_mean": null,
+          "coverage_80": null,
+          "quantile_crossing_rate": null
+        }
+      ],
+      "Base (Un-reconciled)": [
+        {
+          "level": "Total",
+          "n_series": 1,
+          "rmse": 418.413712,
+          "mase_mean": 0.721914,
+          "mase_median": 0.721914,
+          "zero_scale_series_count": 0,
+          "pinball_mean": 164.167524,
+          "crps_mean": 152.400757,
+          "coverage_80": 0.952381,
+          "quantile_crossing_rate": 0.055556
+        },
+        {
+          "level": "Store",
+          "n_series": 1,
+          "rmse": 418.413712,
+          "mase_mean": 0.721914,
+          "mase_median": 0.721914,
+          "zero_scale_series_count": 0,
+          "pinball_mean": 164.167524,
+          "crps_mean": 152.400757,
+          "coverage_80": 0.952381,
+          "quantile_crossing_rate": 0.055556
+        },
+        {
+          "level": "Category",
+          "n_series": 3,
+          "rmse": 196.358944,
+          "mase_mean": 0.764866,
+          "mase_median": 0.743058,
+          "zero_scale_series_count": 0,
+          "pinball_mean": 60.070608,
+          "crps_mean": 73.880483,
+          "coverage_80": 0.912698,
+          "quantile_crossing_rate": 0.060847
+        },
+        {
+          "level": "Department",
+          "n_series": 7,
+          "rmse": 107.547555,
+          "mase_mean": 0.831653,
+          "mase_median": 0.761753,
+          "zero_scale_series_count": 0,
+          "pinball_mean": 29.376394,
+          "crps_mean": 45.979745,
+          "coverage_80": 0.911565,
+          "quantile_crossing_rate": 0.046485
+        },
+        {
+          "level": "Bottom SKU",
+          "n_series": 3049,
+          "rmse": 2.113091,
+          "mase_mean": 0.986882,
+          "mase_median": 0.8798,
+          "zero_scale_series_count": 3,
+          "pinball_mean": 0.350886,
+          "crps_mean": 0.85183,
+          "coverage_80": 0.886614,
+          "quantile_crossing_rate": 0.004061
+        },
+        {
+          "level": "Bottom SKU (Intermittent >50% zeros)",
+          "n_series": 1948,
+          "rmse": 1.119883,
+          "mase_mean": 1.098447,
+          "mase_median": 0.979522,
+          "zero_scale_series_count": 3,
+          "pinball_mean": 0.207344,
+          "crps_mean": 0.522268,
+          "coverage_80": 0.897954,
+          "quantile_crossing_rate": 0.005663
+        },
+        {
+          "level": "Bottom SKU (Smooth <=50% zeros)",
+          "n_series": 1101,
+          "rmse": 3.185343,
+          "mase_mean": 0.789794,
+          "mase_median": 0.761823,
+          "zero_scale_series_count": 0,
+          "pinball_mean": 0.604855,
+          "crps_mean": 1.434925,
+          "coverage_80": 0.86655,
+          "quantile_crossing_rate": 0.001225
+        }
+      ],
+      "Bottom-Up": [
+        {
+          "level": "Total",
+          "n_series": 1,
+          "rmse": 377.754429,
+          "mase_mean": 0.659027,
+          "mase_median": 0.659027,
+          "zero_scale_series_count": 0,
+          "pinball_mean": 114.883133,
+          "crps_mean": 157.706727,
+          "coverage_80": 0.595238,
+          "quantile_crossing_rate": 0.0
+        },
+        {
+          "level": "Store",
+          "n_series": 1,
+          "rmse": 377.754429,
+          "mase_mean": 0.659027,
+          "mase_median": 0.659027,
+          "zero_scale_series_count": 0,
+          "pinball_mean": 114.883133,
+          "crps_mean": 157.706727,
+          "coverage_80": 0.595238,
+          "quantile_crossing_rate": 0.0
+        },
+        {
+          "level": "Category",
+          "n_series": 3,
+          "rmse": 182.5177,
+          "mase_mean": 0.728253,
+          "mase_median": 0.732234,
+          "zero_scale_series_count": 0,
+          "pinball_mean": 44.269244,
+          "crps_mean": 66.413975,
+          "coverage_80": 0.611111,
+          "quantile_crossing_rate": 0.0
+        },
+        {
+          "level": "Department",
+          "n_series": 7,
+          "rmse": 101.075688,
+          "mase_mean": 0.78921,
+          "mase_median": 0.769593,
+          "zero_scale_series_count": 0,
+          "pinball_mean": 23.013426,
+          "crps_mean": 35.012714,
+          "coverage_80": 0.622449,
+          "quantile_crossing_rate": 0.0
+        },
+        {
+          "level": "Bottom SKU",
+          "n_series": 3049,
+          "rmse": 2.113091,
+          "mase_mean": 0.986882,
+          "mase_median": 0.8798,
+          "zero_scale_series_count": 3,
+          "pinball_mean": 0.395628,
+          "crps_mean": 0.820974,
+          "coverage_80": 0.702611,
+          "quantile_crossing_rate": 0.0
+        },
+        {
+          "level": "Bottom SKU (Intermittent >50% zeros)",
+          "n_series": 1948,
+          "rmse": 1.119883,
+          "mase_mean": 1.098447,
+          "mase_median": 0.979522,
+          "zero_scale_series_count": 3,
+          "pinball_mean": 0.240473,
+          "crps_mean": 0.497138,
+          "coverage_80": 0.696722,
+          "quantile_crossing_rate": 0.0
+        },
+        {
+          "level": "Bottom SKU (Smooth <=50% zeros)",
+          "n_series": 1101,
+          "rmse": 3.185343,
+          "mase_mean": 0.789794,
+          "mase_median": 0.761823,
+          "zero_scale_series_count": 0,
+          "pinball_mean": 0.670145,
+          "crps_mean": 1.393938,
+          "coverage_80": 0.713031,
+          "quantile_crossing_rate": 0.0
+        }
+      ],
+      "MinT-Shrink (Unconstrained)": [
+        {
+          "level": "Total",
+          "n_series": 1,
+          "rmse": 379.125445,
+          "mase_mean": 0.658906,
+          "mase_median": 0.658906,
+          "zero_scale_series_count": 0,
+          "pinball_mean": 94.423958,
+          "crps_mean": null,
+          "coverage_80": 0.738095,
+          "quantile_crossing_rate": 0.0
+        },
+        {
+          "level": "Store",
+          "n_series": 1,
+          "rmse": 379.125445,
+          "mase_mean": 0.658906,
+          "mase_median": 0.658906,
+          "zero_scale_series_count": 0,
+          "pinball_mean": 94.423958,
+          "crps_mean": null,
+          "coverage_80": 0.738095,
+          "quantile_crossing_rate": 0.0
+        },
+        {
+          "level": "Category",
+          "n_series": 3,
+          "rmse": 182.162964,
+          "mase_mean": 0.723422,
+          "mase_median": 0.7127,
+          "zero_scale_series_count": 0,
+          "pinball_mean": 38.627474,
+          "crps_mean": null,
+          "coverage_80": 0.730159,
+          "quantile_crossing_rate": 0.0
+        },
+        {
+          "level": "Department",
+          "n_series": 7,
+          "rmse": 101.130571,
+          "mase_mean": 0.78401,
+          "mase_median": 0.772961,
+          "zero_scale_series_count": 0,
+          "pinball_mean": 21.578947,
+          "crps_mean": null,
+          "coverage_80": 0.717687,
+          "quantile_crossing_rate": 0.0
+        },
+        {
+          "level": "Bottom SKU",
+          "n_series": 3049,
+          "rmse": 2.091576,
+          "mase_mean": 0.981049,
+          "mase_median": 0.878923,
+          "zero_scale_series_count": 3,
+          "pinball_mean": 0.404245,
+          "crps_mean": null,
+          "coverage_80": 0.672945,
+          "quantile_crossing_rate": 0.0
+        },
+        {
+          "level": "Bottom SKU (Intermittent >50% zeros)",
+          "n_series": 1948,
+          "rmse": 1.116891,
+          "mase_mean": 1.09156,
+          "mase_median": 0.9769,
+          "zero_scale_series_count": 3,
+          "pinball_mean": 0.24905,
+          "crps_mean": null,
+          "coverage_80": 0.654811,
+          "quantile_crossing_rate": 0.0
+        },
+        {
+          "level": "Bottom SKU (Smooth <=50% zeros)",
+          "n_series": 1101,
+          "rmse": 3.147655,
+          "mase_mean": 0.785824,
+          "mase_median": 0.760564,
+          "zero_scale_series_count": 0,
+          "pinball_mean": 0.678832,
+          "crps_mean": null,
+          "coverage_80": 0.70503,
+          "quantile_crossing_rate": 0.0
+        }
+      ],
+      "MinT-Shrink + Non-Negative": [
+        {
+          "level": "Total",
+          "n_series": 1,
+          "rmse": 378.88242,
+          "mase_mean": 0.658507,
+          "mase_median": 0.658507,
+          "zero_scale_series_count": 0,
+          "pinball_mean": 121.119438,
+          "crps_mean": 124.519094,
+          "coverage_80": 0.5,
+          "quantile_crossing_rate": 0.0
+        },
+        {
+          "level": "Store",
+          "n_series": 1,
+          "rmse": 378.88242,
+          "mase_mean": 0.658507,
+          "mase_median": 0.658507,
+          "zero_scale_series_count": 0,
+          "pinball_mean": 121.119438,
+          "crps_mean": 124.519094,
+          "coverage_80": 0.5,
+          "quantile_crossing_rate": 0.0
+        },
+        {
+          "level": "Category",
+          "n_series": 3,
+          "rmse": 182.051007,
+          "mase_mean": 0.723678,
+          "mase_median": 0.711902,
+          "zero_scale_series_count": 0,
+          "pinball_mean": 46.21393,
+          "crps_mean": 56.701776,
+          "coverage_80": 0.547619,
+          "quantile_crossing_rate": 0.0
+        },
+        {
+          "level": "Department",
+          "n_series": 7,
+          "rmse": 101.026078,
+          "mase_mean": 0.783976,
+          "mase_median": 0.773971,
+          "zero_scale_series_count": 0,
+          "pinball_mean": 23.634119,
+          "crps_mean": 30.649043,
+          "coverage_80": 0.544218,
+          "quantile_crossing_rate": 0.0
+        },
+        {
+          "level": "Bottom SKU",
+          "n_series": 3049,
+          "rmse": 2.093017,
+          "mase_mean": 0.981396,
+          "mase_median": 0.879051,
+          "zero_scale_series_count": 3,
+          "pinball_mean": 0.403867,
+          "crps_mean": 0.832114,
+          "coverage_80": 0.457839,
+          "quantile_crossing_rate": 0.0
+        },
+        {
+          "level": "Bottom SKU (Intermittent >50% zeros)",
+          "n_series": 1948,
+          "rmse": 1.11696,
+          "mase_mean": 1.091977,
+          "mase_median": 0.976503,
+          "zero_scale_series_count": 3,
+          "pinball_mean": 0.24679,
+          "crps_mean": 0.514394,
+          "coverage_80": 0.406498,
+          "quantile_crossing_rate": 0.0
+        },
+        {
+          "level": "Bottom SKU (Smooth <=50% zeros)",
+          "n_series": 1101,
+          "rmse": 3.150263,
+          "mase_mean": 0.786045,
+          "mase_median": 0.760906,
+          "zero_scale_series_count": 0,
+          "pinball_mean": 0.681781,
+          "crps_mean": 1.394254,
+          "coverage_80": 0.548679,
+          "quantile_crossing_rate": 0.0
+        }
+      ]
+    }
+  },
+  "phase7_inventory": {
+    "dataset": "M5_CA_1",
+    "stockout_cost_usd": 4.5,
+    "holding_cost_usd": 1.0,
+    "critical_fractile": 0.818182,
+    "policy_comparison": [
+      {
+        "policy": "Un-reconciled Independent SKU (P80)",
+        "stockout_units_total": 34007.576647027396,
+        "overstock_units_total": 151118.23181868833,
+        "stockout_units_weekly_per_store": 5667.93,
+        "overstock_units_weekly_per_store": 25186.37,
+        "stockout_cost_usd_weekly_per_store": 25505.68,
+        "holding_cost_usd_weekly_per_store": 25186.37,
+        "total_cost_usd_total": 304152.3267303116,
+        "total_cost_usd_weekly_per_store": 50692.05,
+        "fill_rate_pct": 82.11,
+        "service_level_pct": 83.24,
+        "raw_negative_order_count": 55,
+        "coherence_gap_total": 2603.045814,
+        "delta_usd_weekly_per_store": 0.0,
+        "delta_pct_vs_baseline": 0.0
+      },
+      {
+        "policy": "Bottom-Up Non-Neg (P80)",
+        "stockout_units_total": 45821.4538968677,
+        "overstock_units_total": 134970.44725372078,
+        "stockout_units_weekly_per_store": 7636.91,
+        "overstock_units_weekly_per_store": 22495.07,
+        "stockout_cost_usd_weekly_per_store": 34366.09,
+        "holding_cost_usd_weekly_per_store": 22495.07,
+        "total_cost_usd_total": 341166.9897896254,
+        "total_cost_usd_weekly_per_store": 56861.16,
+        "fill_rate_pct": 75.9,
+        "service_level_pct": 77.86,
+        "raw_negative_order_count": 0,
+        "coherence_gap_total": 0.0,
+        "delta_usd_weekly_per_store": 6169.11,
+        "delta_pct_vs_baseline": 12.17
+      },
+      {
+        "policy": "Coherent MinT-Shrink + NN (P80)",
+        "stockout_units_total": 45680.14078075069,
+        "overstock_units_total": 134600.862457158,
+        "stockout_units_weekly_per_store": 7613.36,
+        "overstock_units_weekly_per_store": 22433.48,
+        "stockout_cost_usd_weekly_per_store": 34260.11,
+        "holding_cost_usd_weekly_per_store": 22433.48,
+        "total_cost_usd_total": 340161.4959705361,
+        "total_cost_usd_weekly_per_store": 56693.58,
+        "fill_rate_pct": 75.97,
+        "service_level_pct": 76.23,
+        "raw_negative_order_count": 0,
+        "coherence_gap_total": 2750.672198,
+        "delta_usd_weekly_per_store": 6001.53,
+        "delta_pct_vs_baseline": 11.84
+      },
+      {
+        "policy": "Coherent MinT-Shrink + NN (q*)",
+        "stockout_units_total": 41926.39273739612,
+        "overstock_units_total": 153569.11305347213,
+        "stockout_units_weekly_per_store": 6987.73,
+        "overstock_units_weekly_per_store": 25594.85,
+        "stockout_cost_usd_weekly_per_store": 31444.79,
+        "holding_cost_usd_weekly_per_store": 25594.85,
+        "total_cost_usd_total": 342237.88037175464,
+        "total_cost_usd_weekly_per_store": 57039.65,
+        "fill_rate_pct": 77.95,
+        "service_level_pct": 77.87,
+        "raw_negative_order_count": 0,
+        "coherence_gap_total": 0.0,
+        "delta_usd_weekly_per_store": 6347.6,
+        "delta_pct_vs_baseline": 12.52
+      }
+    ],
+    "sensitivity_sweep": [
+      {
+        "stockout_cost_usd": 2.0,
+        "holding_cost_usd": 1.0,
+        "cost_ratio": 2.0,
+        "critical_fractile": 0.6667,
+        "policy": "Un-reconciled Independent SKU (P80)",
+        "weekly_cost_usd_per_store": 36522.23
+      },
+      {
+        "stockout_cost_usd": 2.0,
+        "holding_cost_usd": 1.0,
+        "cost_ratio": 2.0,
+        "critical_fractile": 0.6667,
+        "policy": "Bottom-Up Non-Neg (P80)",
+        "weekly_cost_usd_per_store": 37768.89
+      },
+      {
+        "stockout_cost_usd": 2.0,
+        "holding_cost_usd": 1.0,
+        "cost_ratio": 2.0,
+        "critical_fractile": 0.6667,
+        "policy": "Coherent MinT-Shrink + NN (P80)",
+        "weekly_cost_usd_per_store": 37660.19
+      },
+      {
+        "stockout_cost_usd": 3.5,
+        "holding_cost_usd": 1.0,
+        "cost_ratio": 3.5,
+        "critical_fractile": 0.7778,
+        "policy": "Un-reconciled Independent SKU (P80)",
+        "weekly_cost_usd_per_store": 45024.13
+      },
+      {
+        "stockout_cost_usd": 3.5,
+        "holding_cost_usd": 1.0,
+        "cost_ratio": 3.5,
+        "critical_fractile": 0.7778,
+        "policy": "Bottom-Up Non-Neg (P80)",
+        "weekly_cost_usd_per_store": 49224.26
+      },
+      {
+        "stockout_cost_usd": 3.5,
+        "holding_cost_usd": 1.0,
+        "cost_ratio": 3.5,
+        "critical_fractile": 0.7778,
+        "policy": "Coherent MinT-Shrink + NN (P80)",
+        "weekly_cost_usd_per_store": 49080.23
+      },
+      {
+        "stockout_cost_usd": 4.5,
+        "holding_cost_usd": 1.0,
+        "cost_ratio": 4.5,
+        "critical_fractile": 0.8182,
+        "policy": "Un-reconciled Independent SKU (P80)",
+        "weekly_cost_usd_per_store": 50692.05
+      },
+      {
+        "stockout_cost_usd": 4.5,
+        "holding_cost_usd": 1.0,
+        "cost_ratio": 4.5,
+        "critical_fractile": 0.8182,
+        "policy": "Bottom-Up Non-Neg (P80)",
+        "weekly_cost_usd_per_store": 56861.16
+      },
+      {
+        "stockout_cost_usd": 4.5,
+        "holding_cost_usd": 1.0,
+        "cost_ratio": 4.5,
+        "critical_fractile": 0.8182,
+        "policy": "Coherent MinT-Shrink + NN (P80)",
+        "weekly_cost_usd_per_store": 56693.58
+      },
+      {
+        "stockout_cost_usd": 6.5,
+        "holding_cost_usd": 1.0,
+        "cost_ratio": 6.5,
+        "critical_fractile": 0.8667,
+        "policy": "Un-reconciled Independent SKU (P80)",
+        "weekly_cost_usd_per_store": 62027.91
+      },
+      {
+        "stockout_cost_usd": 6.5,
+        "holding_cost_usd": 1.0,
+        "cost_ratio": 6.5,
+        "critical_fractile": 0.8667,
+        "policy": "Bottom-Up Non-Neg (P80)",
+        "weekly_cost_usd_per_store": 72134.98
+      },
+      {
+        "stockout_cost_usd": 6.5,
+        "holding_cost_usd": 1.0,
+        "cost_ratio": 6.5,
+        "critical_fractile": 0.8667,
+        "policy": "Coherent MinT-Shrink + NN (P80)",
+        "weekly_cost_usd_per_store": 71920.3
+      },
+      {
+        "stockout_cost_usd": 9.0,
+        "holding_cost_usd": 1.0,
+        "cost_ratio": 9.0,
+        "critical_fractile": 0.9,
+        "policy": "Un-reconciled Independent SKU (P80)",
+        "weekly_cost_usd_per_store": 76197.74
+      },
+      {
+        "stockout_cost_usd": 9.0,
+        "holding_cost_usd": 1.0,
+        "cost_ratio": 9.0,
+        "critical_fractile": 0.9,
+        "policy": "Bottom-Up Non-Neg (P80)",
+        "weekly_cost_usd_per_store": 91227.26
+      },
+      {
+        "stockout_cost_usd": 9.0,
+        "holding_cost_usd": 1.0,
+        "cost_ratio": 9.0,
+        "critical_fractile": 0.9,
+        "policy": "Coherent MinT-Shrink + NN (P80)",
+        "weekly_cost_usd_per_store": 90953.69
+      }
+    ]
+  },
+  "total_pipeline_seconds": 303.0,
+  "figures": [
+    "figures\\coherence_and_negatives.png",
+    "figures\\conditioning_and_latency.png",
+    "figures\\level_accuracy.png",
+    "figures\\inventory_cost_usd.png"
+  ],
+  "rust_benchmarks": {
+    "rust_backend_active": true,
+    "crps": {
+      "shape": [
+        200,
+        3060,
+        7
+      ],
+      "numpy_ms": 90.26,
+      "rust_ms": 23.67,
+      "speedup_x": 3.81,
+      "abs_diff": 0.0
+    },
+    "newsvendor": {
+      "n_cells": 128058,
+      "numpy_ms": 3.094,
+      "rust_ms": 1.135,
+      "speedup_x": 2.73,
+      "abs_diff_usd": 0.0
+    }
+  }
+}

@@ -1,0 +1,30 @@
+seed: 42
+datasets:
+  wiki2_dir: "data/raw/wiki2"
+  m5_raw_dir: "data/raw/m5"
+  m5_processed_dir: "data/processed/m5"
+  m5_dev_stores: ["CA_1"]
+  m5_scale_stores: ["CA_1", "CA_2"]
+forecasting:
+  horizon: 7
+  rolling_windows: 6
+  calibration_windows: 6
+  quantiles: [0.10, 0.50, 0.80, 0.90]
+  residual_ridge_eps: 1.0e-6
+  season_length: 7
+  m5_history_days: 730
+reconciliation:
+  methods: ["bottom_up", "top_down", "ols", "mint_wls", "mint_shrink"]
+  nnls_enabled: true
+  bootstrap_samples: 500
+  fista_max_iter: 500
+  fista_tol: 1.0e-6
+verification:
+  nixtla_atol: 1.0e-5
+  coherence_atol: 1.0e-6
+newsvendor_cost_usd:
+  stockout_cost_per_unit: 4.50
+  holding_spoilage_per_unit: 1.00
+profiling:
+  max_ram_gb: 6.0
+  dense_inv_max_m: 1500

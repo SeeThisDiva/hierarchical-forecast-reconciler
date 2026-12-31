@@ -1,0 +1,32 @@
+{
+  "phase": 1,
+  "hardware": {
+    "cpu_model": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "physical_cores": 10,
+    "logical_cores": 16,
+    "total_ram_gb": 15.78,
+    "os_platform": "Windows 11",
+    "python_version": "3.13.5",
+    "numpy_version": "2.4.6",
+    "scipy_version": "1.15.3"
+  },
+  "metrics": {
+    "dataset": "Wiki2",
+    "m": 199,
+    "n_bottom": 150,
+    "n_agg": 49,
+    "n_periods": 366,
+    "level_sizes": {
+      "Views": 1,
+      "Views/Country": 6,
+      "Views/Country/Access": 18,
+      "Views/Country/Access/Agent": 24,
+      "Views/Country/Access/Agent/Topic": 150
+    },
+    "historical_coherence_error_max": 0.0,
+    "n_calibration_windows": 6,
+    "n_evaluation_windows": 6,
+    "elapsed_ms": 712.435,
+    "peak_ram_mb": 197.1
+  }
+}

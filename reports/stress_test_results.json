@@ -1,0 +1,52 @@
+{
+  "tests": [
+    {
+      "name": "rank_deficient_and_dead_skus",
+      "passed": true,
+      "details": {
+        "raw_cholesky_failed": true,
+        "shrink_cond": 32958092.575656183,
+        "lambda": 1.0,
+        "zero_var": 250
+      }
+    },
+    {
+      "name": "scale_disparity_collinearity",
+      "passed": true,
+      "details": {
+        "max_coh_err": 0.0
+      }
+    },
+    {
+      "name": "nonneg_kkt_fuzz_50",
+      "passed": true,
+      "details": {
+        "max_rel_kkt": 4.664020535456629e-16,
+        "max_nnls_vs_fista_diff": 1.9857309638826592e-06
+      }
+    },
+    {
+      "name": "high_dim_m10000_dual_ju",
+      "passed": true,
+      "details": {
+        "m": 10000,
+        "elapsed_ms": 10232.73,
+        "rss_mb": 857.37,
+        "max_coh_err": 0.0,
+        "lambda": 1.0
+      }
+    }
+  ],
+  "all_passed": true,
+  "total_elapsed_s": 10.58,
+  "hardware": {
+    "cpu_model": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "physical_cores": 10,
+    "logical_cores": 16,
+    "total_ram_gb": 15.78,
+    "os_platform": "Windows 11",
+    "python_version": "3.13.5",
+    "numpy_version": "2.4.6",
+    "scipy_version": "1.15.3"
+  }
+}
